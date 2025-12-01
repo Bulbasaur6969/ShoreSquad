@@ -352,11 +352,21 @@ class WeatherService {
         const forecast = data.items[0].forecasts || [];
         const general = data.items[0].general || {};
 
+        // Parse wind speed array [min, max]
+        const windSpeedArray = general.wind?.speed || [];
+        const humidityArray = general.relative_humidity || [];
+
         return {
             general: {
-                windSpeed: general.wind?.speed || [],
-                windDirection: general.wind?.direction || [],
-                humidity: general.relative_humidity || [],
+                windSpeed: {
+                    min: windSpeedArray[0],
+                    max: windSpeedArray[1],
+                },
+                windDirection: general.wind?.direction || "N/A",
+                humidity: {
+                    min: humidityArray[0],
+                    max: humidityArray[1],
+                },
                 temperature: general.temperature || {},
             },
             forecasts: forecast.map((item) => ({
@@ -391,7 +401,7 @@ class WeatherService {
         if (data.general) {
             const tempRange = data.general.temperature;
             const humidity = data.general.humidity;
-            const windSpeed = data.general.wind_speed;
+            const windSpeed = data.general.windSpeed;
 
             html += `
                 <div class="current-weather">
@@ -414,7 +424,7 @@ class WeatherService {
                                 : ""
                         }
                         ${
-                            humidity
+                            humidity && humidity.min !== undefined
                                 ? `
                             <div class="weather-stat">
                                 <div class="weather-stat-label">Humidity</div>
@@ -424,7 +434,7 @@ class WeatherService {
                                 : ""
                         }
                         ${
-                            windSpeed
+                            windSpeed && windSpeed.min !== undefined
                                 ? `
                             <div class="weather-stat">
                                 <div class="weather-stat-label">Wind Speed</div>
