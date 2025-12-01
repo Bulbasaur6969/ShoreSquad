@@ -1,0 +1,36 @@
+{
+  "name": "shorequad",
+  "version": "1.0.0",
+  "description": "Rally your crew, track weather, and hit the next beach cleanup with our dope map app!",
+  "main": "js/app.js",
+  "scripts": {
+    "start": "live-server --port=5500",
+    "dev": "live-server --port=5500 --watch=.",
+    "build": "echo 'No build step needed for static site'",
+    "test": "echo 'Add your tests here'",
+    "lint": "echo 'Add linting configuration'"
+  },
+  "keywords": [
+    "beach-cleanup",
+    "environmental",
+    "community",
+    "youth",
+    "ocean",
+    "eco-action",
+    "map",
+    "weather"
+  ],
+  "author": "ShoreSquad Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/ShoreSquad.git"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "optional-dependencies": {
+    "leaflet": "^1.9.0",
+    "mapbox-gl": "^2.15.0"
+  }
+}
